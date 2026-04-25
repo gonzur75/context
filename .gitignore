@@ -20,3 +20,7 @@ htmlcov/
 
 # Local Codex secrets
 .codex/.env*
+
+# Local environment files
+.env
+.env.*

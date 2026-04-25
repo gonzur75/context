@@ -18,6 +18,7 @@ addopts = [
 ]
 xfail_strict = true
 markers = [
+    "unit: fast unit tests",
     "slow: long-running tests excluded by default"
 ]
 filterwarnings = ["error"]

@@ -8,3 +8,15 @@ wheels/
 
 # Virtual environments
 .venv
+
+# Test and coverage artifacts
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+.pytest_cache/
+.ruff_cache/
+.ty/
+
+# Local Codex secrets
+.codex/.env*

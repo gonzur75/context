@@ -1,7 +1,28 @@
 [project]
-name = "context9"
+name = "context8"
 version = "0.1.0"
 description = "Add your description here"
 readme = "README.md"
-requires-python = ">=3.14"
-dependencies = []
+requires-python = ">=3.13"
+dependencies = [
+    "beautifulsoup4>=4.14.3",
+    "fastapi>=0.136.1",
+    "fastmcp>=3.2.4",
+    "httpx>=0.28.1",
+    "lxml>=6.1.0",
+    "pydantic-settings>=2.14.0",
+    "qdrant-client>=1.17.1",
+    "rich>=15.0.0",
+    "typer>=0.24.2",
+    "uvicorn[standard]>=0.46.0",
+]
+
+[dependency-groups]
+dev = [
+    "pre-commit>=4.6.0",
+    "pytest>=9.0.3",
+    "pytest-cov>=7.1.0",
+    "pytest-timeout>=2.4.0",
+    "ruff>=0.15.12",
+    "ty>=0.0.32",
+]

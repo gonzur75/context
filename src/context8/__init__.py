@@ -1,2 +1,6 @@
+from rich import print as rich_print
+
+
 def main() -> None:
-    print("Hello from context8!")
+    """Print the default Context8 greeting."""
+    rich_print("Hello from context8!")

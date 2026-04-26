@@ -9,6 +9,8 @@ type EmbeddingDimensions = Annotated[int, Field(ge=8, le=4096)]
 DEFAULT_QDRANT_URL = HttpUrl("http://localhost:6333")
 DEFAULT_SEARCH_API_URL = HttpUrl("http://localhost:8000")
 DEFAULT_EMBEDDER_URL = HttpUrl("http://localhost:8500")
+type ChunkMaxChars = Annotated[int, Field(gt=0)]
+type ChunkOverlap = Annotated[int, Field(ge=0)]
 
 
 class Settings(BaseSettings):
@@ -27,18 +29,6 @@ class Settings(BaseSettings):
         validate_default=True,
     )
 
-    qdrant_url: Annotated[
-        HttpUrl,
-        Field(
-            description="Base URL of the Qdrant service.",
-            validation_alias=AliasChoices("QDRANT_URL"),
-        ),
-    ] = DEFAULT_QDRANT_URL
-    qdrant_api_key: SecretStr | None = Field(
-        default=None,
-        description="Optional API key used to authenticate with Qdrant.",
-        validation_alias=AliasChoices("QDRANT_API_KEY"),
-    )
     search_api_url: Annotated[
         HttpUrl,
         Field(
@@ -67,6 +57,36 @@ class Settings(BaseSettings):
         default=384,
         description="Number of dimensions produced by the embedding model.",
         validation_alias=AliasChoices("EMBEDDING_DIMENSIONS"),
+    )
+    chunk_max_chars: ChunkMaxChars = Field(
+        default=1000,
+        description="Maximum number of characters allowed in each text chunk.",
+        validation_alias=AliasChoices("CHUNK_MAX_CHARS"),
+    )
+    chunk_overlap: ChunkOverlap = Field(
+        default=160,
+        description="Number of trailing characters carried into the next text chunk.",
+        validation_alias=AliasChoices("CHUNK_OVERLAP"),
+    )
+    qdrant_url: Annotated[
+        HttpUrl,
+        Field(
+            description="Base URL of the Qdrant service.",
+            validation_alias=AliasChoices("CONTEXT8_QDRANT_URL", "QDRANT_URL"),
+        ),
+    ] = DEFAULT_QDRANT_URL
+    qdrant_api_key: SecretStr | None = Field(
+        default=None,
+        description="Optional API key used to authenticate with Qdrant.",
+        validation_alias=AliasChoices("QDRANT_API_KEY"),
+    )
+    qdrant_timeout_seconds: int = Field(
+        default=10,
+        validation_alias=AliasChoices("CONTEXT8_QDRANT_TIMEOUT_SECONDS", "QDRANT_TIMEOUT_SECONDS"),
+    )
+    collection_prefix: str = Field(
+        default="context8",
+        validation_alias=AliasChoices("COLLECTION_PREFIX"),
     )
 
 

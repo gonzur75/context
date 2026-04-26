@@ -96,10 +96,12 @@ def test_search_candidate_uses_ordinal_and_rejects_legacy_typo(search_candidate_
 
 def test_rerank_request_requires_query_and_candidates(search_candidate_payload) -> None:
     candidate = SearchCandidate.model_validate(search_candidate_payload())
-    request = RerankRequest.model_validate({
-        "query": "Depends",
-        "candidates": [candidate.model_dump()],
-    })
+    request = RerankRequest.model_validate(
+        {
+            "query": "Depends",
+            "candidates": [candidate.model_dump()],
+        }
+    )
 
     assert request.query == "Depends"
     assert request.candidates == [candidate]
@@ -120,44 +122,52 @@ def test_rerank_response_uses_results_and_rejects_legacy_typo(search_candidate_p
 
 def test_search_response_requires_non_empty_results() -> None:
     with pytest.raises(ValidationError):
-        SearchResponse.model_validate({
-            "package": "fastapi",
-            "version": "latest",
-            "query": "Depends",
-            "results": [],
-        })
+        SearchResponse.model_validate(
+            {
+                "package": "fastapi",
+                "version": "latest",
+                "query": "Depends",
+                "results": [],
+            }
+        )
 
 
 def test_search_response_accepts_candidates(search_candidate_payload) -> None:
     candidate = SearchCandidate.model_validate(search_candidate_payload())
-    response = SearchResponse.model_validate({
-        "package": "fastapi",
-        "version": "latest",
-        "query": "Depends",
-        "results": [candidate.model_dump()],
-    })
+    response = SearchResponse.model_validate(
+        {
+            "package": "fastapi",
+            "version": "latest",
+            "query": "Depends",
+            "results": [candidate.model_dump()],
+        }
+    )
 
     assert response.results == [candidate]
 
 
 def test_ingest_report_rejects_negative_chunk_count() -> None:
     with pytest.raises(ValidationError):
-        IngestReport.model_validate({
-            "package": "fastapi",
-            "version": "latest",
-            "source": "https://fastapi.tiangolo.com/",
-            "chunks": -1,
-            "collection": "docs",
-        })
+        IngestReport.model_validate(
+            {
+                "package": "fastapi",
+                "version": "latest",
+                "source": "https://fastapi.tiangolo.com/",
+                "chunks": -1,
+                "collection": "docs",
+            }
+        )
 
 
 def test_ingest_report_accepts_zero_chunks() -> None:
-    report = IngestReport.model_validate({
-        "package": "fastapi",
-        "version": "latest",
-        "source": "https://fastapi.tiangolo.com/",
-        "chunks": 0,
-        "collection": "docs",
-    })
+    report = IngestReport.model_validate(
+        {
+            "package": "fastapi",
+            "version": "latest",
+            "source": "https://fastapi.tiangolo.com/",
+            "chunks": 0,
+            "collection": "docs",
+        }
+    )
 
     assert report.chunks == 0

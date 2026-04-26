@@ -45,9 +45,7 @@ class DocumentChunk(_StrictModel):
     title: str | None = None
     text: NonEmptyStr = Field(description="Chunk text content.")
     ordinal: int = Field(ge=0, description="Zero-based chunk position within the source document.")
-    metadata: Metadata = Field(
-        default_factory=dict, description="Structured metadata for filtering and retrieval."
-    )
+    metadata: Metadata = Field(default_factory=dict, description="Structured metadata for filtering and retrieval.")
 
 
 class EmbedRequest(_StrictModel):
@@ -103,9 +101,7 @@ class SearchCandidate(_StrictModel):
     source_url: HttpUrl = Field(description="HTTP URL of the source document.")
     title: str | None = None
     ordinal: int = Field(ge=0, description="Zero-based chunk position within the source document.")
-    metadata: Metadata = Field(
-        default_factory=dict, description="Structured metadata for filtering and retrieval."
-    )
+    metadata: Metadata = Field(default_factory=dict, description="Structured metadata for filtering and retrieval.")
 
 
 type CandidateList = Annotated[list[SearchCandidate], Field(min_length=1)]
